@@ -81,6 +81,7 @@
 												// Then release the button and leave the joystick (the two potentiometers) in neutral position.
 												// When the melody returns for 2 seconds, push speed to max.
 												// After another 5 seconds + 2 seconds melody: push speed to min. Then steer to max. Finally steer to min
+		//#define REMOTE_BENCH		// motor driven by a debugger over SWD (bench_speed, hall_perm, bench_seq heartbeat), see Src/remoteBench.c
 		//#define REMOTE_OPTIMIZEPID		// will zigzag motor and optimize pid parameters for 1=speed or 3=iOdometer.
 		// monitor with StmStudio/McuViewer or via ST-Link usb dongle RTT and openocd_rtt_32f1x.bat or PlatformIO RTT_Task
 				#ifdef REMOTE_OPTIMIZEPID

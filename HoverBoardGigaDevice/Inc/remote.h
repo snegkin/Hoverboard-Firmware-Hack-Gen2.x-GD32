@@ -22,6 +22,8 @@
 		#include "../Inc/RemoteROS2.h"
 	#elif defined(REMOTE_CANSIMPLE)
 		#include "../Inc/remoteCanSimple.h"
+	#elif defined(REMOTE_BENCH)
+		#include "../Inc/remoteBench.h"
 	#elif defined(REMOTE_OPTIMIZEPID)
 		#define TEST_HALL2LED	// led the 3-led panel blink according to the hall sensors
 		#define RTT_REMOTE

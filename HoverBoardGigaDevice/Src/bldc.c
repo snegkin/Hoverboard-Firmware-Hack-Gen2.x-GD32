@@ -85,9 +85,20 @@ const uint8_t hall_to_pos[8] =
   0, // hall position [-] - No function (access from 1-6) 
 };
 
+// Hall order without editing the layout file: logical hall i is read from input HALL_PERM_SRC[hall_perm][i]
+// (0 = HALL_A pin, 1 = HALL_B pin, 2 = HALL_C pin). Layouts that differ only in the hall order (2.1.1, 2.1.10,
+// 2.1.16) are the same board with another hall_perm. REMOTE_BENCH changes it at runtime over SWD.
+#ifndef HALL_PERM
+	#define HALL_PERM 0
+#endif
+static const uint8_t HALL_PERM_SRC[6][3] = {{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
+volatile uint8_t hall_perm = HALL_PERM;
+
 uint8_t ReadHallState(void)
 {
-	uint8_t hallState = digitalRead(HALL_A) + digitalRead(HALL_B) * 2U + digitalRead(HALL_C) * 4U;
+	uint8_t in[3] = {digitalRead(HALL_A), digitalRead(HALL_B), digitalRead(HALL_C)};
+	const uint8_t* src = HALL_PERM_SRC[hall_perm < 6 ? hall_perm : 0];
+	uint8_t hallState = in[src[0]] + in[src[1]] * 2U + in[src[2]] * 4U;
 	return hallState;
 }
 
