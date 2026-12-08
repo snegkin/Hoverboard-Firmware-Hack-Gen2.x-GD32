@@ -150,8 +150,8 @@ int main (void)
 			digitalWrite(UPPER_LED,SET);
 		#endif
 
-		#ifdef SELF_HOLD
-			// Activate self hold direct after GPIO-init
+		#if defined(SELF_HOLD) && !defined(POWER_KEY)
+			// Activate self hold direct after GPIO-init (POWER_KEY: powered through the key, no self hold)
 			digitalWrite(SELF_HOLD,SET);
 		#endif
 	#endif
@@ -236,7 +236,7 @@ int main (void)
 	BUZZER_MelodyDown()
 	iBug = 9;
 	
-	#ifdef BUTTON
+	#if defined(BUTTON) && !defined(POWER_KEY)	// with the key the "button" stays pressed while the board is on
 		// Wait until button is released
 		
 		uint32_t iTimePushed = millis();
@@ -396,7 +396,7 @@ int main (void)
 				#endif
 			}
 
-			#ifdef BUTTON
+			#if defined(BUTTON) && !defined(POWER_KEY)
 				// Shut device off when button is pressed
 				if (BUTTON_PUSHED == digitalRead(BUTTON))
 				//if (gpio_input_bit_get(BUTTON_PORT, BUTTON_PIN))
@@ -417,7 +417,7 @@ int main (void)
 				inactivity_timeout_counter++;
 			}
 			
-			#ifdef INACTIVITY_TIMEOUT
+			#if defined(INACTIVITY_TIMEOUT) && !defined(POWER_KEY)
 				// Shut off device after INACTIVITY_TIMEOUT in minutes
 				if (inactivity_timeout_counter > (INACTIVITY_TIMEOUT * 60 * 1000) / (DELAY_IN_MAIN_LOOP + 1))
 				{ 

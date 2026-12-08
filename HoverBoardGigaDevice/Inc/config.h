@@ -41,6 +41,9 @@
 	//#define SPEED_AsRevsPerSec		// Will overflow at 327 revs/s = 19620 rpm. Hoverboard motor: 14 rpm/V * 50V = 700 rpm
 
 	#define BAT_CELLS         	10        // battery number of cells. Normal Hoverboard battery: 10s
+	//#define POWER_KEY			// ignition key instead of the power button: the key keeps the button circuit closed while on.
+										// No self hold, the button is ignored, no inactivity shut off: the board runs as long as the key is on.
+	//#define BUZZER_ACTIVE		// the buzzer beeps by itself on DC (has its own oscillator): switch it on/off instead of a square wave
 	//#define ADC_BATTERY_VOLT	0.024169921875	// V per battery ADC count; set to calibrate a board (default: the layout's value or defines.h)
 	//#define BATTERY_LOW_SHUTOFF		// will shut off the board below BAT_LOW_DEAD = BAT_CELLS * CELL_LOW_DEAD, 
 	#define BATTERY_LOW_BEEP		// will start beeping for different battery low lwevels

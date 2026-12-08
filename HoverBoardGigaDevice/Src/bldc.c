@@ -203,7 +203,14 @@ void CalculateBLDC(void)
 	else iBuzzCounter++;
 		
 		
-#ifdef BUZZER
+#if defined(BUZZER) && defined(BUZZER_ACTIVE)
+	// Active buzzer (own oscillator): a square wave only chops its tone into a rasp. Plain on/off;
+	// the pitch steps of the melodies become the length of short gaps (buzzerFreq * 4 ms every 40 ms).
+  if (buzzerFreq != 0 && (buzzerTimer / PWM_FREQ) % (buzzerPattern + 1) == 0)
+		digitalWrite(BUZZER, (buzzerTimer % (PWM_FREQ / 25)) >= buzzerFreq * (PWM_FREQ / 250) ? SET : RESET);
+	else
+		digitalWrite(BUZZER,RESET);
+#elif defined(BUZZER)
 	// Create square wave for buzzer
   if (buzzerFreq != 0 && (buzzerTimer / PWM_FREQ) % (buzzerPattern + 1) == 0)
 	{
