@@ -229,8 +229,13 @@
 	extern uint8_t buzzerFreq;    						// global variable for the buzzer pitch. can be 1, 2, 3, 4, 5, 6, 7...
 	extern uint8_t buzzerPattern; 						// global variable for the buzzer pattern. can be 1, 2, 3, 4, 5, 6, 7...
   #define BuzzerSet(iFrequency, iPattern) {buzzerFreq = iFrequency;buzzerPattern = iPattern;}
+  #ifdef BUZZER_ACTIVE	// one pitch only: power on = two short beeps, power off = one long beep
+    #define BUZZER_MelodyDown(){buzzerFreq = 1; Delay(120); buzzerFreq = 0; Delay(100); buzzerFreq = 1; Delay(120); buzzerFreq = 0;}
+    #define BUZZER_MelodyUp(){buzzerFreq = 1; Delay(500); buzzerFreq = 0;}
+  #else
   #define BUZZER_MelodyDown(){int8_t iFreq=8;for (; iFreq>= 0; iFreq--){ buzzerFreq = iFreq; Delay(100); } buzzerFreq = 0;}
   #define BUZZER_MelodyUp(){int8_t iFreq=0; for (; iFreq<= 8; iFreq++){ buzzerFreq = iFreq; Delay(100); } buzzerFreq = 0;}
+  #endif
 #else
   #define BuzzerSet(iFrequency, iPattern)
   #define BUZZER_MelodyDown()
