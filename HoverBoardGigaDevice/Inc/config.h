@@ -41,6 +41,7 @@
 	//#define SPEED_AsRevsPerSec		// Will overflow at 327 revs/s = 19620 rpm. Hoverboard motor: 14 rpm/V * 50V = 700 rpm
 
 	#define BAT_CELLS         	10        // battery number of cells. Normal Hoverboard battery: 10s
+	//#define ADC_BATTERY_VOLT	0.024169921875	// V per battery ADC count; set to calibrate a board (default: the layout's value or defines.h)
 	//#define BATTERY_LOW_SHUTOFF		// will shut off the board below BAT_LOW_DEAD = BAT_CELLS * CELL_LOW_DEAD, 
 	#define BATTERY_LOW_BEEP		// will start beeping for different battery low lwevels
 
