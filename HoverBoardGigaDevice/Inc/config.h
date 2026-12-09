@@ -101,6 +101,7 @@
 
 		//#define PILOT_USER	// uncomment if you want to extend the firmware with custom code :-)
 		//#define PILOT_CART	// cart: PA2 brake + PA3 throttle handles (REMOTE_ADC), reverse by a double brake tap
+			//#define CART_IDLE_OFF_MS 10000	// PILOT_CART: ms parked before both bridges are switched off, 0 = never
 		//#define PILOT_HOVERBIKE	// very experimental pedal detection with chatGpt5 :-/
 		#define SPEED_COEFFICIENT   -1	// only used if no PILOT_XY is defined
 		#define STEER_COEFFICIENT   1		// only used if no PILOT_XY is defined

@@ -15,6 +15,9 @@
 #ifndef CART_RAMP_MS
 	#define CART_RAMP_MS      300     // ms from 0 to full command (rate limiter)
 #endif
+#ifndef CART_IDLE_OFF_MS
+	#define CART_IDLE_OFF_MS  10000   // ms parked before the bridges are switched off, 0 = never
+#endif
 #define CART_DEADBAND       50        // 0..1000: handle travel ignored at the start
 #define CART_MIN_RANGE      200       // adc counts: a calibration with less travel is treated as "no handle"
 #define CART_TAP_HI         600       // double tap: press above

@@ -7,6 +7,8 @@
 //
 // Releasing the throttle gives pwm 0 = the motor phases are shorted = it slows down by itself.
 // The brake handle drives against the motion, fading out near standstill so it never reverses the cart.
+// Parked (no command, no motion) for CART_IDLE_OFF_MS: the bridges of both boards are switched off
+// (idle current ~70 mA per board -> ~0, the wheels roll freely); any handle or motion switches them on again.
 
 #include "../Inc/defines.h"
 #ifdef PILOT_CART
@@ -20,11 +22,13 @@ extern int32_t revs32;          // revs/s << REVS32_SHIFT of the master motor; p
 extern adc_buf_t adc_buffer;
 extern ConfigData oConfig;
 extern int16_t iConfigMode;     // handle calibration running: no drive
+extern uint8_t bPilotTimeout;   // 1 = bridges off (main.c: enable = RESET, the slave gets STATE_Disable)
 
 int16_t cartBrake = 0;          // 0..1000, for the debugger
 int16_t cartThrottle = 0;       // 0..1000
 uint8_t cartReverse = 0;        // 1 = reverse selected by a double brake tap
 int32_t cartCmd = 0;            // command before the rate limiter, + forward
+uint32_t cartIdleMs = 0;        // time parked
 
 // 0..1000 from a calibrated channel; 0 if the calibration is missing (max too close to neutral)
 static int16_t HandleValue(uint16_t adc, uint16_t neutral, uint16_t max)
@@ -95,6 +99,15 @@ void Pilot(int16_t* pPwmMaster, int16_t* pPwmSlave)
 		if (cartReverse)	cartCmd = MAX(cartCmd, -CART_REVERSE_MAX);
 
 		out += CLAMP(cartCmd - out, -step, step);
+
+		#if CART_IDLE_OFF_MS > 0
+			if (out == 0 && cartBrake == 0 && cartThrottle == 0 && vAbs < CART_BLEND_LO)
+			{
+				if (cartIdleMs < CART_IDLE_OFF_MS)	cartIdleMs += DELAY_IN_MAIN_LOOP;
+			}
+			else	cartIdleMs = 0;
+			bPilotTimeout = cartIdleMs >= CART_IDLE_OFF_MS;
+		#endif
 		// BEEP_BACKWARDS beeps for speed < -50: beep all the time reverse is selected (as FOC)
 		speed = cartReverse ? MIN(out, -51) : out;
 	}
