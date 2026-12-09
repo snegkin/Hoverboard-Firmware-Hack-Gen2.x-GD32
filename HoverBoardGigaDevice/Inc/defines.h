@@ -19,6 +19,11 @@
 
 #ifdef PILOT_HOVERBIKE
 	#include "PilotHoverbike.h"		// https://youtu.be/ihCpCtgXIRA
+#elif defined (PILOT_CART)
+	#include "PilotCart.h"		// cart: brake + throttle handles, reverse by a double brake tap
+	#if !defined(REMOTE_ADC) || !defined(MASTER_OR_SINGLE)
+		#error "PILOT_CART needs REMOTE_ADC on the master (or a single board)"
+	#endif
 #elif defined (PILOT_USER)		
 	#include "PilotUser.h"		// for your new onboard user code :-)
 #else
